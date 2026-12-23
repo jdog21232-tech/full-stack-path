@@ -1,0 +1,8 @@
+# Raw recordings may hold cookies or tokens. Only *.sanitized.har files are committed.
+*.har
+!*.sanitized.har
+.env
+.env.*
+*.key
+.DS_Store
+__pycache__/

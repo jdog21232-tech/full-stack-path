@@ -1,0 +1,16 @@
+file,type,status,starts_at_ms,total_ms,queued_ms,dns_ms,connect_ms,tls_ms,wait_ttfb_ms,receive_ms,bytes_over_network,bytes_uncompressed,protocol,priority,from_cache,cdn_cache,cache_control
+justgreentechnology.com,document,200,0,85.9,3.8,,,,80.9,0.9,4662,13106,http/2.0,VeryHigh,,DYNAMIC,no-cache
+js,script,307,126,16.8,,,,,16.8,0,0,0,http/1.1,Low,,,
+favicon.svg,other,200,168,10.9,3.5,,,,5.0,2.3,0,8053,h3,High,disk,DYNAMIC,"public, max-age=86400"
+consent.js,script,200,96,0.1,,,,,0.1,0.0,0,2992,http/2.0,Low,memory,DYNAMIC,"public, max-age=600"
+inter-latin-wght.woff2,font,200,132,0.1,,,,,0.1,0.0,0,48444,h3,VeryHigh,memory,DYNAMIC,"public, max-age=31536000, immutable"
+jetbrains-mono-latin-wght.woff2,font,200,132,0.1,,,,,0.1,0.0,0,40404,h3,VeryHigh,memory,DYNAMIC,"public, max-age=31536000, immutable"
+styles.css,stylesheet,200,96,0.0,,,,,0.0,0.0,0,44910,http/2.0,VeryHigh,memory,DYNAMIC,"public, max-age=600"
+hero3d.css,stylesheet,200,96,0.0,,,,,0.0,0.0,0,2930,http/2.0,VeryHigh,memory,DYNAMIC,"public, max-age=600"
+office.css,stylesheet,200,96,0.0,,,,,0.0,0.0,0,2099,http/2.0,VeryHigh,memory,DYNAMIC,"public, max-age=600"
+jg-shell.css,stylesheet,200,96,0.0,,,,,0.0,0.0,0,19760,http/2.0,VeryHigh,memory,DYNAMIC,"public, max-age=600"
+favicon.svg,image,200,96,0.0,,,,,0.0,0.0,0,8053,h3,Low,memory,DYNAMIC,"public, max-age=86400"
+hero-office.png,image,200,96,0.0,,,,,0.0,0.0,0,11454,http/2.0,Medium,memory,DYNAMIC,"public, max-age=86400"
+main.js,script,200,96,0.0,,,,,0.0,0.0,0,2571,http/2.0,Medium,memory,DYNAMIC,"public, max-age=600"
+office.js,script,200,96,0.0,,,,,0.0,0.0,0,38897,h3,Low,memory,DYNAMIC,"public, max-age=600"
+hero3d.js,script,200,96,0.0,,,,,0.0,0.0,0,19297,h3,Low,memory,DYNAMIC,"public, max-age=600"

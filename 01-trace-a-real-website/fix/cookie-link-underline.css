@@ -1,0 +1,7 @@
+/* Lighthouse a11y: "Links rely on color to be distinguishable"
+   Failing element: #jg-cookie .jg-cookie__txt a ("Cookie details").
+   Add to /static/jg-shell.css (or wherever the cookie banner is styled). */
+#jg-cookie .jg-cookie__txt a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
