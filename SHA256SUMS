@@ -1,5 +1,5 @@
 291d559b95e59cc7dee412dccc322e51ae0f9a8a09c2829660c1edb354a711bb  ./.gitignore
-eccc086d88d103d7afe877c0bea16294fc5e679395415bfb32b8e572840a3011  ./01-trace-a-real-website/README.md
+9a232ced4409d5a53109ce6cac926c7121bb9c379a4eb8f0feff47dfccc22db7  ./01-trace-a-real-website/README.md
 83b151b6f983679046d756a2ba56cbd74b6179ab6fd5eb3eb31031b2e9e0669c  ./01-trace-a-real-website/data/har-cached.sanitized.har
 1caee69e11024834ff6249a724b5fac050bfb449b8a7973a9564e7cdec3c4199  ./01-trace-a-real-website/data/har-no-cache.sanitized.har
 87781a6c63432f681bd1becbfac061215eab76d761929ce5eb6540b3913067db  ./01-trace-a-real-website/data/timings-cached.csv
@@ -12,9 +12,10 @@ a0586888a823751ec802e06403e12b934ca5ba5fcb95e2cba390f5159a415335  ./01-trace-a-r
 c1717c00381b210f42140379c6d791113eebff1a016b9a8270b50254b826e25e  ./01-trace-a-real-website/screenshots/dns-health-problems.png
 cda252a467e4db1e581bd7abf9fc028dd5716386498fe4202628606f5bea46df  ./01-trace-a-real-website/screenshots/dns-ns-records.png
 2113928b9837616814ebe732e78f28660b68e06a5bb52763bbe3d3144e560e90  ./01-trace-a-real-website/screenshots/lighthouse-csp-finding.jpg
-4d6ff63df0a55fde664fb1cb52699be0b5f2c27704cda3d447bf466c61a911f8  ./01-trace-a-real-website/screenshots/lighthouse-mobile-scores.jpg
+60b1aae60849b0893454e4052e27d6c04c66edd9c08459c01813993189223c64  ./01-trace-a-real-website/screenshots/lighthouse-mobile-after-fix.jpg
+4d6ff63df0a55fde664fb1cb52699be0b5f2c27704cda3d447bf466c61a911f8  ./01-trace-a-real-website/screenshots/lighthouse-mobile-before-fix.jpg
 6651ba16952dbf4cdcfeef0fdf8cdc50d064a62700c024ac87ef347b482f3da2  ./01-trace-a-real-website/scripts/har_summary.py
 1ed3d9c393d87305582d81e6bc37693ec612ba89ee909a948b264d5d55c93181  ./LICENSE
-61f2481aa1474d07f0f3f50fcb75b212a8083fb55961234faeef9e4d6238c906  ./README.md
+f2f85efe049acd29974bb608f5576f570a0e2901594dd9f1a458c8fca13fc8f5  ./README.md
 09030eac2a569661e997a9cbc1262872ea9fad2f0dd022d977e3462aed779850  ./app/README.md
 031a340a22b768abf78daa6a4ed543273e315b7fc8631cf2f94c31d8630d60bd  ./app/index.html

@@ -1,7 +1,7 @@
 # Project 1 — Trace a real website
 
 **Site traced:** [justgreentechnology.com](https://justgreentechnology.com) (my own business site)
-**Date:** December 2026 · **Tools:** Chrome DevTools (Network panel + HAR export), DNS lookups, PageSpeed Insights / Lighthouse 13.9
+**Date:** December 2026 · **Result:** Lighthouse mobile 100 / 96 / 100 / 100 → **100 / 100 / 100 / 100** after one fix · **Tools:** Chrome DevTools (Network panel + HAR export), DNS lookups, PageSpeed Insights / Lighthouse 13.9
 
 > **In one line:** I followed one page load of my own site from the DNS lookup to the last font file, timed every step, and found where the time actually goes.
 
@@ -45,12 +45,18 @@ What Lighthouse flagged:
 
 | | Accessibility | Performance |
 |---|---|---|
-| Before (Dec 23, 2026) | 96 | 100 |
-| After | _to be filled in once the fix is live_ | |
+| Before (Dec 23, 2026, 18:00 UTC) | 96 | 100 |
+| After (Dec 23, 2026, 21:12 UTC) | **100** | 100 |
+
+The change was one CSS property, `text-decoration: underline`, on `.jg-cookie__txt a` in `/static/jg-shell.css`. The site's global `a { text-decoration: none; }` rule had removed the underline; the old rule only set an underline offset, so nothing showed. After it deployed, the "Links rely on color" audit passed and the mobile scores went to **100 / 100 / 100 / 100**. Performance stayed the same (FCP 0.9 s, LCP 1.3 s, TBT 0 ms, CLS 0.007, SI 1.0 s), as expected for a style-only change.
+
+Lesson learned: my first deploy didn't reach the live site. I caught it by opening the live CSS file and checking it, not by assuming the deploy had worked.
+
+![Before](screenshots/lighthouse-mobile-before-fix.jpg) ![After](screenshots/lighthouse-mobile-after-fix.jpg)
 
 ## Explained for a non-technical person
 
-When you type my website's address, your phone first asks a directory where the site lives, and that lookup takes about a twentieth of a second. It then opens a secure, encrypted line to the server and asks for the page, and the page is ready in about half a second. Most of that time isn't spent downloading; it's spent waiting for the server to answer each file one by one, because the delivery network in front of my site isn't keeping copies close to visitors. Google's own speed test still scores the site 100 out of 100 for performance on a phone, so it's already fast, and visitors who come back load it about three times faster. The fixes I found are small: keep copies of the files closer to visitors, start loading the fonts sooner, and underline one link so people with low vision can see it.
+When you type my website's address, your phone first asks a directory where the site lives, and that lookup takes about a twentieth of a second. It then opens a secure, encrypted line to the server and asks for the page, and the page is ready in about half a second. Most of that time isn't spent downloading; it's spent waiting for the server to answer each file one by one, because the delivery network in front of my site isn't keeping copies close to visitors. Google's own speed test still scores the site 100 out of 100 for performance on a phone, so it's already fast, and visitors who come back load it about three times faster. The fixes I found are small: keep copies of the files closer to visitors, start loading the fonts sooner, and underline one link so people with low vision can see it. I made that last fix, and Google's test now scores the site 100 out of 100 in all four categories.
 
 ## What was hardest
 
