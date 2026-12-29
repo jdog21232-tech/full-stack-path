@@ -1,3 +1,4 @@
+1928d4a0449ac6535b47a2c97a818a4c24fc0a1499f3ea219ec45a2097643b30  ./.github/workflows/scan-sensitive.yml
 291d559b95e59cc7dee412dccc322e51ae0f9a8a09c2829660c1edb354a711bb  ./.gitignore
 9a232ced4409d5a53109ce6cac926c7121bb9c379a4eb8f0feff47dfccc22db7  ./01-trace-a-real-website/README.md
 83b151b6f983679046d756a2ba56cbd74b6179ab6fd5eb3eb31031b2e9e0669c  ./01-trace-a-real-website/data/har-cached.sanitized.har
@@ -14,8 +15,9 @@ cda252a467e4db1e581bd7abf9fc028dd5716386498fe4202628606f5bea46df  ./01-trace-a-r
 2113928b9837616814ebe732e78f28660b68e06a5bb52763bbe3d3144e560e90  ./01-trace-a-real-website/screenshots/lighthouse-csp-finding.jpg
 60b1aae60849b0893454e4052e27d6c04c66edd9c08459c01813993189223c64  ./01-trace-a-real-website/screenshots/lighthouse-mobile-after-fix.jpg
 4d6ff63df0a55fde664fb1cb52699be0b5f2c27704cda3d447bf466c61a911f8  ./01-trace-a-real-website/screenshots/lighthouse-mobile-before-fix.jpg
-6651ba16952dbf4cdcfeef0fdf8cdc50d064a62700c024ac87ef347b482f3da2  ./01-trace-a-real-website/scripts/har_summary.py
+6c729d4f7bc406e44c9465bfbb39587e5ee47b3ab27bc148b1e8a3c02a976790  ./01-trace-a-real-website/scripts/har_summary.py
 1ed3d9c393d87305582d81e6bc37693ec612ba89ee909a948b264d5d55c93181  ./LICENSE
-f2f85efe049acd29974bb608f5576f570a0e2901594dd9f1a458c8fca13fc8f5  ./README.md
-09030eac2a569661e997a9cbc1262872ea9fad2f0dd022d977e3462aed779850  ./app/README.md
-031a340a22b768abf78daa6a4ed543273e315b7fc8631cf2f94c31d8630d60bd  ./app/index.html
+4501402976c9e5786038c7ab9ea2e2f6294d21d537f69304c148a9776720e137  ./README.md
+129bfc514e0377f5c6e4538052c3d76282c535524b0afbd87b0eeac3009a2715  ./app/README.md
+bcd5c0ed8ff87fd82026b3fcaf6315750e2251ba61d716c1d70dee4e1fb8f448  ./app/index.html
+9bf225650424029a54f8e24c05ba1c68a6b9fd18028312c270b2d0c66d4a8168  ./scripts/scan_sensitive.py
