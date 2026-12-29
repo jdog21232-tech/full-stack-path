@@ -1,7 +1,7 @@
-# Full Stack Path — learning in public
+# Full Stack Path: learning in public
 
 I'm teaching myself full-stack development, one real project at a time.
-Each folder is a project with its data, the code I wrote, and a short write-up.
+Each folder is a project with its data, code, and a short write-up.
 
 | # | Project | What I did |
 |---|---|---|
@@ -11,3 +11,15 @@ The trainer app I'm learning with is in [`app/`](app/).
 
 **Curriculum sources:** developer-roadmap, system-design-primer, coding-interview-university,
 free-for-dev and public-apis. This repo has none of their content; the questions are my own.
+
+## How this repo was written
+
+I did Project 1, the trace of justgreentechnology.com, myself with help from Claude.
+
+The trainer app code in [`app/`](app/) was built with Claude as a claude.ai artifact.
+
+## Checks
+
+`python3 scripts/scan_sensitive.py` fails if the tree contains local home paths, Tailscale hostnames, private or CGNAT addresses, personal contact details, secrets, chat-log or transcript files, internal-note phrases, or unsanitized network-capture fields. GitHub Actions runs the same scan on pushes and pull requests.
+
+Reviewed by Grok, December 28, 2026

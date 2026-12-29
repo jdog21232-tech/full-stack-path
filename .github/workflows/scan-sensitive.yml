@@ -1,0 +1,29 @@
+name: Sensitive pattern scan
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Scan for private paths, secrets, and unsanitized captures
+        run: python3 scripts/scan_sensitive.py
+
+      - name: Reproduce Project 1 timing tables
+        run: |
+          python3 01-trace-a-real-website/scripts/har_summary.py \
+            01-trace-a-real-website/data/har-no-cache.sanitized.har \
+            --csv /tmp/timings-no-cache.csv > /tmp/har-no-cache.md
+          python3 01-trace-a-real-website/scripts/har_summary.py \
+            01-trace-a-real-website/data/har-cached.sanitized.har \
+            --csv /tmp/timings-cached.csv > /tmp/har-cached.md
+          diff -u 01-trace-a-real-website/data/timings-no-cache.csv /tmp/timings-no-cache.csv
+          diff -u 01-trace-a-real-website/data/timings-cached.csv /tmp/timings-cached.csv
+
+      - name: Verify published checksums
+        run: sha256sum -c SHA256SUMS
