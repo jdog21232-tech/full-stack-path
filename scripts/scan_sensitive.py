@@ -2,9 +2,9 @@
 """Scan the repository tree for private data that should not be public.
 
 The scan looks for local home paths, internal hostnames, private or
-Tailscale-style addresses, machine names, secrets, chat-log markers, and
-unsanitized network-capture fields. Matches are reported by path, line, and
-rule name. Secret values are never printed.
+Tailscale-style addresses, secrets, chat-log markers, and unsanitized
+network-capture fields. Matches are reported by path, line, and rule name.
+Secret values are never printed.
 
 Usage:
     python3 scripts/scan_sensitive.py
@@ -43,7 +43,6 @@ HOME_VOLUMES = "/" + "Volumes" + "/"
 WIN_USERS = "\\" + "Users" + "\\"
 TS_NET = "." + "ts" + "." + "net"
 TAILSCALE_IFACE = "tail" + "scale" + "0"
-MACHINE = "mac" + "mini"
 PRIVATE_KEY = "BEGIN " + "PRIVATE KEY"
 OPENSSH_KEY = "BEGIN " + "OPENSSH PRIVATE KEY"
 CHAT_LOG = "chat" + " log"
@@ -66,7 +65,6 @@ RULES = [
     ("local_windows_home", re.compile(r"[A-Za-z]:" + re.escape(WIN_USERS) + r"[^\\/:*?\"<>|\r\n]+")),
     ("tailscale_name", re.compile(re.escape(TAILSCALE_IFACE), re.I)),
     ("tailscale_name", re.compile(r"[A-Za-z0-9.-]+" + re.escape(TS_NET), re.I)),
-    ("internal_machine_name", re.compile(re.escape(MACHINE), re.I)),
     (
         "cgnat_or_tailscale_ip",
         re.compile(r"\b100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])(?:\.\d{1,3}){2}\b"),

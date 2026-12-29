@@ -10,5 +10,5 @@ projects like the one in `01-trace-a-real-website/`.
 - HTML/CSS answers are rendered and checked with selectors and computed styles.
 - A missed question comes back two questions later as a different variant of the same idea.
 
-`index.html` is the single-file build. This trainer was written with AI using Claude as a claude.ai artifact.
+`index.html` is the single-file build. The trainer app code was built with Claude as a claude.ai artifact.
 The live version (with sign-in and saved progress) runs as a Claude artifact.
