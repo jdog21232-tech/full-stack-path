@@ -51,6 +51,13 @@ CONVERSATION_TRANSCRIPT = "conversation " + "transcript"
 CLAUDE_TRANSCRIPT = "claude " + "transcript"
 
 SAMPLE_EMAIL_DOMAINS = {"example.com", "example.org", "site.io", "b.co"}
+ALLOW_TRANSCRIPT_PATHS = {
+    "01-trace-a-real-website/screenshots/dns-a-record-transcript.png",
+}
+INTERNAL_NOTE = "internal " + "note"
+DO_NOT_PUBLISH = "do not " + "publish"
+INTERNAL_ONLY = "internal " + "only"
+FLAG_WORD = "confi" + "dential"
 
 RULES = [
     ("local_home_path", re.compile(re.escape(HOME_USERS) + r"[A-Za-z0-9._-]+")),
@@ -71,8 +78,29 @@ RULES = [
     ("private_key", re.compile(re.escape(OPENSSH_KEY))),
     ("aws_access_key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
     ("github_token", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b")),
-    ("slack_token", re.compile(r"\bxox[baprs]-")),
+    ("github_token", re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b")),
+    ("google_api_key", re.compile(r"\bAIza[0-9A-Za-z_\-]{20,}\b")),
+    ("slack_token", re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}")),
     ("jwt", re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b")),
+    ("internal_hostname", re.compile(r"\b[A-Za-z0-9-]+\.(?:internal|local|lan)\b", re.I)),
+    (
+        "personal_phone",
+        re.compile(r"\b(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}\b"),
+    ),
+    (
+        "internal_note",
+        re.compile(
+            r"(?i)\b(?:"
+            + re.escape(INTERNAL_NOTE)
+            + r"|"
+            + re.escape(DO_NOT_PUBLISH)
+            + r"|"
+            + re.escape(INTERNAL_ONLY)
+            + r"|"
+            + re.escape(FLAG_WORD)
+            + r")\b"
+        ),
+    ),
     (
         "chat_log_marker",
         re.compile(
@@ -92,8 +120,6 @@ RULES = [
 ]
 
 EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@([A-Za-z0-9.-]+\.[A-Za-z]{2,})\b")
-HAR_COOKIE_HEADER_RE = re.compile(r'(?i)"name"\s*:\s*"(?:set-)?cookie"')
-HAR_AUTH_HEADER_RE = re.compile(r'(?i)"name"\s*:\s*"authorization"')
 
 
 def iter_files(root: Path):
@@ -154,24 +180,32 @@ def scan_har(path: Path, root: Path, text: str) -> list[str]:
             if lowered == "authorization" and value:
                 findings.append(f"{relative}:entry{index}:har_authorization_header")
 
-    if HAR_COOKIE_HEADER_RE.search(text):
-        findings.append(f"{relative}:0:har_cookie_header")
-    if HAR_AUTH_HEADER_RE.search(text):
-        findings.append(f"{relative}:0:har_authorization_header")
     return findings
+
+
+def scan_filename(path: Path, root: Path) -> list[str]:
+    relative = rel(path, root)
+    lowered = path.name.lower()
+    if relative in ALLOW_TRANSCRIPT_PATHS:
+        return []
+    if "transcript" in lowered or "chat-log" in lowered or "chat_log" in lowered:
+        return [f"{relative}:0:chat_or_transcript_file"]
+    return []
 
 
 def scan_file(path: Path, root: Path) -> list[str]:
     suffix = path.suffix.lower()
     name = path.name.lower()
+    findings = scan_filename(path, root)
     if suffix in IMAGE_SUFFIXES:
         data = path.read_bytes()
         text = data.decode("latin-1", errors="replace")
-        return scan_text(path, root, text)
+        findings.extend(scan_text(path, root, text))
+        return findings
 
     if suffix in TEXT_SUFFIXES or name in {".gitignore", "sha256sums", "license"}:
         text = path.read_text(encoding="utf-8", errors="replace")
-        findings = scan_text(path, root, text)
+        findings.extend(scan_text(path, root, text))
         if suffix == ".har" or name.endswith(".har"):
             findings.extend(scan_har(path, root, text))
         return findings
@@ -182,7 +216,8 @@ def scan_file(path: Path, root: Path) -> list[str]:
         text = data.decode("latin-1", errors="replace")
     else:
         text = data.decode("utf-8", errors="replace")
-    return scan_text(path, root, text)
+    findings.extend(scan_text(path, root, text))
+    return findings
 
 
 def main() -> int:

@@ -67,8 +67,7 @@ def load(path):
             "cache_control": headers.get("cache-control", ""),
         })
     rows.sort(key=lambda row: -row["total_ms"])
-    pages = log.get("pages") or [{}]
-    return pages[0].get("pageTimings", {}), rows
+    return log.get("pages", [{}])[0].get("pageTimings", {}), rows
 
 
 def format_cell(value):
