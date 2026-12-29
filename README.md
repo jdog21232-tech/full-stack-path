@@ -14,9 +14,9 @@ free-for-dev and public-apis. This repo has none of their content.
 
 ## How this repo was written
 
-The Project 1 case study in [`01-trace-a-real-website/`](01-trace-a-real-website/) is my own write-up of tracing justgreentechnology.com, including the measurements, screenshots, and results.
+I did Project 1, the trace of justgreentechnology.com, myself with help from Claude. The case study in [`01-trace-a-real-website/`](01-trace-a-real-website/) keeps my own voice, measurements, screenshots, and results.
 
-The trainer in [`app/`](app/) was originally built as a Claude artifact. Claude wrote the single-file app in `app/index.html`, including its questions, and the short notes in `app/README.md`.
+The trainer in [`app/`](app/) was written with AI using Claude. It started as a Claude artifact on claude.ai. That includes `app/index.html`, its questions, and the short notes in `app/README.md`.
 
 This cleanup pull request added the scan script, the GitHub Actions workflow, and these README notes with Grok.
 
